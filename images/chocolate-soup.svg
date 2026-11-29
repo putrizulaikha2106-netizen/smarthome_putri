@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-labelledby="title description">
+  <title id="title">Semangkuk sup cokelat dengan topping</title>
+  <desc id="description">Ilustrasi mangkuk berisi cokelat leleh, marshmallow, wafer, whipped cream, meses, dan choco chip.</desc>
+  <defs>
+    <linearGradient id="bowl" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#bb7549"/>
+      <stop offset="1" stop-color="#77452f"/>
+    </linearGradient>
+    <linearGradient id="chocolate" x1="0" x2="0.8" y1="0" y2="1">
+      <stop offset="0" stop-color="#824a2d"/>
+      <stop offset="1" stop-color="#49291e"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" x2="0.8" y1="0" y2="1">
+      <stop offset="0" stop-color="#fffdf3"/>
+      <stop offset="1" stop-color="#f0ddba"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#593822" flood-opacity=".17"/>
+    </filter>
+    <clipPath id="soup">
+      <ellipse cx="260" cy="228" rx="162" ry="56"/>
+    </clipPath>
+  </defs>
+  <!-- Kilau dekoratif di sekitar mangkuk. -->
+  <path d="M92 152l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#d58a50"/>
+  <path d="M419 127l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#b96640"/>
+  <circle cx="426" cy="293" r="5" fill="#d58a50"/>
+  <circle cx="101" cy="280" r="4" fill="#d58a50"/>
+  <g filter="url(#shadow)">
+    <!-- Mangkuk dan bagian luar. -->
+    <path d="M86 222h348l-34 119c-7 24-28 40-53 40H173c-25 0-46-16-53-40z" fill="url(#bowl)"/>
+    <path d="M109 276c34 20 268 21 302 0l-19 65c-6 19-23 32-43 32H171c-20 0-37-13-43-32z" fill="#965a3b" opacity=".58"/>
+    <ellipse cx="260" cy="225" rx="178" ry="67" fill="#e8c99a"/>
+    <ellipse cx="260" cy="222" rx="164" ry="56" fill="url(#chocolate)"/>
+    <!-- Topping yang berada di permukaan sup. -->
+    <g clip-path="url(#soup)">
+      <path d="M151 220l38-25 27 10-4 36-39 9z" fill="#d8a76a"/>
+      <path d="M157 220l32-21 1 43-17 4z" fill="#f3d9a8"/>
+      <path d="M180 210l27-2m-31 13 27-2m-26 13 26-2" stroke="#b57b4a" stroke-width="2" opacity=".65"/>
+      <rect x="319" y="221" width="48" height="32" rx="11" fill="#fff1d2" transform="rotate(-13 319 221)"/>
+      <rect x="352" y="236" width="40" height="27" rx="10" fill="#fff8e7" transform="rotate(10 352 236)"/>
+      <rect x="237" y="239" width="42" height="29" rx="10" fill="#fff1d2" transform="rotate(11 237 239)"/>
+      <circle cx="213" cy="224" r="8" fill="#4a2a20"/>
+      <circle cx="295" cy="250" r="7" fill="#392219"/>
+      <circle cx="385" cy="207" r="7" fill="#4a2a20"/>
+      <circle cx="145" cy="247" r="6" fill="#45261c"/>
+      <path d="M216 254c22 9 52 10 69 2" fill="none" stroke="#a9683d" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- Awan whipped cream dan taburan di atasnya. -->
+    <path d="M215 179c-12-13-3-31 13-34 2-17 24-24 37-12 15-12 38-2 37 17 18 2 24 21 11 34l-14 16h-71z" fill="url(#cream)"/>
+    <path d="M247 149c8-11 24-10 30 0 9-9 24-5 26 7 11 4 11 18 1 24l-14 12h-42l-12-14c-8-10-2-24 11-29z" fill="#fff9e9"/>
+    <g stroke-linecap="round" stroke-width="5">
+      <path d="M240 166l8 3" stroke="#d64d45"/>
+      <path d="M265 151l7 3" stroke="#7b3726"/>
+      <path d="M292 168l8-2" stroke="#e2a53c"/>
+      <path d="M278 184l7 2" stroke="#d64d45"/>
+      <path d="M252 188l7-2" stroke="#71432c"/>
+      <path d="M308 184l7 2" stroke="#e2a53c"/>
+    </g>
+  </g>
+  <!-- Bayangan ringan di bawah mangkuk. -->
+  <ellipse cx="260" cy="390" rx="135" ry="13" fill="#6c402b" opacity=".12"/>
+</svg>
