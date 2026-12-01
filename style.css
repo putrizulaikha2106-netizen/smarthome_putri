@@ -76,7 +76,7 @@ button {
   z-index: 10;
   top: 0;
   border-bottom: 1px solid var(--line);
-  background: var(--page);
+  background: color-mix(in srgb, var(--page) 94%, transparent);
   backdrop-filter: blur(14px);
 }
 
