@@ -1,0 +1,923 @@
+/* Variabel warna memudahkan pengaturan tema terang dan gelap. */
+:root {
+  color-scheme: light;
+  --page: #fff0f3;
+  --surface: #ffe2e9;
+  --surface-soft: #fff7f8;
+  --text: #5a1832;
+  --muted: #81465c;
+  --accent: #bd5578;
+  --accent-strong: #8f3154;
+  --line: rgba(90, 24, 50, 0.14);
+  --shadow: rgba(90, 24, 50, 0.1);
+  --sans: "DM Sans", Arial, sans-serif;
+  --heading: "Manrope", "DM Sans", Arial, sans-serif;
+}
+
+/* Tema gelap menggunakan latar navy dan teks biru langit. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101b35;
+  --surface: #192846;
+  --surface-soft: #14213d;
+  --text: #9bdcff;
+  --muted: #b4d9ef;
+  --accent: #77c8f2;
+  --accent-strong: #b4e7ff;
+  --line: rgba(155, 220, 255, 0.18);
+  --shadow: rgba(2, 8, 24, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1100px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section-space {
+  padding-block: 96px;
+}
+
+/* Navigasi menempel di atas agar mudah dijangkau saat halaman digulir. */
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--page) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.navbar,
+.nav-links,
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar {
+  min-height: 78px;
+  justify-content: space-between;
+}
+
+.brand {
+  gap: 9px;
+  font-family: var(--heading);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--page);
+  font-size: 22px;
+}
+
+.brand-dot {
+  color: var(--accent);
+}
+
+.nav-links {
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a,
+.text-link,
+.back-to-top {
+  transition: color 180ms ease;
+}
+
+.nav-links a:hover,
+.text-link:hover,
+.back-to-top:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 4px 0;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+/* Beranda menyeimbangkan teks dan ilustrasi kartun berukuran besar. */
+.hero {
+  overflow: hidden;
+  padding-top: 72px;
+  padding-bottom: 78px;
+}
+
+.hero-grid {
+  display: grid;
+  min-height: 490px;
+  align-items: center;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 50px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  letter-spacing: -1.5px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: clamp(46px, 5.7vw, 70px);
+  line-height: 1.1;
+}
+
+h1 span,
+h2 span {
+  color: var(--accent-strong);
+}
+
+.hero-description {
+  max-width: 470px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.button-primary {
+  background: var(--text);
+  color: var(--page);
+}
+
+.button-primary:hover {
+  transform: translateY(-2px);
+  background: var(--accent-strong);
+  color: var(--page);
+}
+
+.text-link {
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 5px;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.note-icon {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.hero-art {
+  position: relative;
+  display: grid;
+  min-height: 460px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.art-sun {
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.art-label,
+.art-caption {
+  position: absolute;
+  z-index: 3;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.art-label {
+  top: 36px;
+  left: 0;
+}
+
+.art-label span {
+  margin-right: 8px;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.art-caption {
+  right: 0;
+  bottom: 30px;
+}
+
+.art-sparkle {
+  position: absolute;
+  color: var(--accent);
+}
+
+.sparkle-one {
+  top: 70px;
+  right: 42px;
+  font-size: 28px;
+}
+
+.sparkle-two {
+  bottom: 78px;
+  left: 18px;
+  font-size: 22px;
+}
+
+/* Rumah dan detail di bawah dibuat dari bentuk CSS, bukan gambar eksternal. */
+.cartoon-house {
+  position: relative;
+  width: min(100%, 400px);
+  height: 330px;
+  margin-top: 32px;
+}
+
+.house-roof {
+  position: absolute;
+  z-index: 1;
+  top: 28px;
+  left: 50%;
+  width: 268px;
+  height: 210px;
+  border: 7px solid var(--accent-strong);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 22px 0 0;
+  background: var(--accent);
+  transform: translateX(-50%) rotate(45deg) scale(0.72);
+}
+
+.house-body {
+  position: absolute;
+  z-index: 2;
+  top: 126px;
+  left: 50%;
+  display: flex;
+  width: 280px;
+  height: 178px;
+  align-items: center;
+  justify-content: space-evenly;
+  border: 5px solid var(--accent-strong);
+  border-radius: 8px 8px 16px 16px;
+  background: var(--surface-soft);
+  box-shadow: 0 18px 30px var(--shadow);
+  transform: translateX(-50%);
+}
+
+.house-window {
+  position: relative;
+  width: 56px;
+  height: 61px;
+  overflow: hidden;
+  border: 4px solid var(--accent-strong);
+  border-radius: 8px;
+  background: #b9e8f4;
+}
+
+.house-window::before,
+.house-window::after {
+  position: absolute;
+  content: "";
+  background: var(--accent-strong);
+}
+
+.house-window::before {
+  top: 50%;
+  width: 100%;
+  height: 3px;
+}
+
+.house-window::after {
+  left: 50%;
+  width: 3px;
+  height: 100%;
+}
+
+.house-window span {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #f7c96a;
+}
+
+.house-door {
+  position: relative;
+  align-self: end;
+  width: 59px;
+  height: 105px;
+  border: 4px solid var(--accent-strong);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: #f3a5b9;
+}
+
+.house-door span {
+  position: absolute;
+  top: 55%;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+}
+
+.house-ground {
+  position: absolute;
+  right: 12%;
+  bottom: 16px;
+  left: 12%;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.25;
+}
+
+.house-plant {
+  position: absolute;
+  z-index: 3;
+  bottom: 28px;
+  width: 48px;
+  height: 70px;
+}
+
+.plant-left {
+  left: 13px;
+}
+
+.plant-right {
+  right: 12px;
+}
+
+.house-plant b {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  width: 32px;
+  height: 27px;
+  border-radius: 4px 4px 12px 12px;
+  background: var(--accent-strong);
+}
+
+.house-plant i {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  width: 15px;
+  height: 36px;
+  border-radius: 100% 0 100% 0;
+  background: #6ea783;
+  transform: rotate(20deg);
+  transform-origin: bottom;
+}
+
+.house-plant i:nth-child(2) {
+  transform: rotate(-35deg);
+}
+
+.house-plant i:nth-child(3) {
+  left: 10px;
+  transform: rotate(-65deg);
+}
+
+.smart-badge {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--page);
+  box-shadow: 0 10px 24px var(--shadow);
+}
+
+.smart-badge > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: 21px;
+}
+
+.smart-badge small {
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.badge-light {
+  top: 84px;
+  left: -10px;
+}
+
+.badge-wifi {
+  right: -5px;
+  bottom: 62px;
+}
+
+/* Pita manfaat membedakan pembuka dan isi utama. */
+.highlights {
+  background: var(--text);
+  color: var(--page);
+}
+
+.highlights-inner {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.highlights i {
+  color: var(--accent);
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* Bagian tentang menggunakan dua kolom di layar lebar. */
+.about {
+  padding-block: 105px 92px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 95px;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.18;
+}
+
+.about-copy {
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-copy p {
+  margin-bottom: 18px;
+}
+
+.about-copy .text-link {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--text);
+}
+
+/* Galeri perangkat membentuk tiga kolom pada desktop. */
+.devices {
+  padding-block: 86px 104px;
+  background: var(--surface-soft);
+}
+
+.section-title-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.section-title-row .eyebrow {
+  margin-bottom: 12px;
+}
+
+.section-aside {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.device-card {
+  min-width: 0;
+  padding: 18px 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--page);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.device-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px var(--shadow);
+}
+
+.device-art {
+  display: grid;
+  min-height: 190px;
+  margin-bottom: 19px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.device-art span {
+  font-size: 82px;
+  filter: drop-shadow(0 10px 8px var(--shadow));
+}
+
+.device-lock {
+  background: #f4e3ec;
+}
+
+.device-speaker {
+  background: #e4e9fa;
+}
+
+.device-label {
+  color: var(--accent-strong);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.device-card h3 {
+  margin: 8px 0 6px;
+  font-family: var(--heading);
+  font-size: 19px;
+}
+
+.device-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Footer merangkum identitas situs dan navigasi ke bagian atas. */
+.site-footer {
+  padding-block: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.footer-brand {
+  font-size: 17px;
+}
+
+.footer-brand .brand-mark {
+  width: 30px;
+  height: 30px;
+  font-size: 19px;
+}
+
+.footer-inner > p,
+.footer-inner small,
+.back-to-top {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.footer-inner > p span {
+  color: var(--accent);
+}
+
+.back-to-top {
+  font-weight: 700;
+}
+
+/* Tablet dan ponsel memakai susunan satu kolom agar nyaman dibaca. */
+@media (max-width: 760px) {
+  .section-space {
+    padding-block: 70px;
+  }
+
+  .navbar {
+    min-height: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 24px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--page);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 11px 0;
+  }
+
+  .theme-toggle {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .hero {
+    padding-top: 53px;
+    padding-bottom: 58px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .hero-copy {
+    max-width: 570px;
+  }
+
+  .hero-art {
+    min-height: 405px;
+  }
+
+  .art-sun {
+    width: 330px;
+    height: 330px;
+  }
+
+  .art-label {
+    top: 19px;
+    left: 4%;
+  }
+
+  .art-caption {
+    right: 4%;
+    bottom: 10px;
+  }
+
+  .highlights-inner {
+    min-height: 58px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-block: 13px;
+    font-size: 11px;
+  }
+
+  .highlights-inner span:nth-of-type(n + 3),
+  .highlights-inner i:nth-of-type(n + 2) {
+    display: none;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-copy {
+    max-width: 580px;
+    padding-top: 0;
+  }
+
+  .device-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .device-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-inner {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(100% - 36px, 420px);
+  }
+
+  h1 {
+    font-size: 45px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero-art {
+    min-height: 350px;
+  }
+
+  .cartoon-house {
+    transform: scale(0.85);
+  }
+
+  .art-sun {
+    width: 270px;
+    height: 270px;
+  }
+
+  .badge-light {
+    left: -7px;
+  }
+
+  .badge-wifi {
+    right: -4px;
+  }
+
+  .section-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .section-aside {
+    text-align: left;
+  }
+
+  .device-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .device-card:last-child {
+    grid-column: auto;
+  }
+
+  .device-art {
+    min-height: 180px;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Kurangi gerakan jika pengaturan aksesibilitas perangkat memintanya. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
